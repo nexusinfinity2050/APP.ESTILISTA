@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Nexus Infinity · Worker Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C9A84C;--gold-lt:#F0DFA0;--dark:#1A1A2E;--mid:#252545;
+  --accent:#E8C97A;--teal:#4ECDC4;--green:#52C97B;--red:#E05555;
+  --amber:#F59E0B;--purple:#7C3AED;--blue:#2563EB;
+  --muted:#8888AA;--surface:#F7F6F2;--white:#FFF;--border:#E8E4D8;
+  --shadow:0 2px 12px rgba(0,0,0,0.07);
+}
+html,body{height:100%;background:#EEEAE0;font-family:'DM Sans',sans-serif;color:var(--dark)}
+.app{display:flex;flex-direction:column;height:100vh;max-width:430px;margin:0 auto;background:var(--white);overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,0.18)}
+.sbar{background:var(--dark);padding:12px 20px 8px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.sbar-t{color:var(--accent);font-size:13px;font-weight:500}
+.sbar-i{color:var(--accent);font-size:11px;letter-spacing:2px}
+.hdr{background:var(--dark);padding:10px 18px 14px;flex-shrink:0}
+.hdr-row{display:flex;align-items:center;gap:10px}
+.hdr-logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--gold),var(--accent));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--dark);flex-shrink:0}
+.hdr-brand{font-family:'Playfair Display',serif;color:var(--accent);font-size:16px;font-weight:600;line-height:1.1}
+.hdr-sub{color:var(--muted);font-size:9px;letter-spacing:2px;text-transform:uppercase}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:7px}
+.ai-pill{background:rgba(78,205,196,.14);border:1px solid var(--teal);color:var(--teal);font-size:9px;padding:3px 8px;border-radius:20px;letter-spacing:.7px;font-weight:500}
+.hdr-btn{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--accent);font-size:14px;border:none}
+.ubar{background:var(--mid);padding:8px 18px;display:flex;align-items:center;gap:9px;flex-shrink:0}
+.ubar-av{width:30px;height:30px;border-radius:50%;background:var(--purple);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:white;border:2px solid var(--gold);flex-shrink:0}
+.ubar-name{font-size:12px;font-weight:500;color:rgba(255,255,255,.85)}
+.ubar-role{font-size:10px;color:var(--muted)}
+.ubar-status{margin-left:auto;font-size:9px;background:rgba(82,201,123,.15);border:1px solid rgba(82,201,123,.3);color:var(--green);padding:3px 9px;border-radius:20px;font-weight:500}
+.nav{background:var(--dark);display:flex;border-top:1px solid rgba(255,255,255,.07);flex-shrink:0;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.ntab{padding:9px 0 12px;font-size:9px;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .22s;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:60px;border:none;background:none;font-family:'DM Sans',sans-serif;flex-shrink:0}
+.ntab.active{color:var(--accent);border-bottom:2px solid var(--accent)}
+.ntab-i{font-size:16px}
+.screens{flex:1;overflow:hidden;position:relative}
+.scr{display:none;height:100%;overflow-y:auto;padding:14px 15px 72px;animation:fi .2s ease}
+.scr.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.scr::-webkit-scrollbar{width:3px}
+.scr::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.fase{display:inline-flex;align-items:center;gap:5px;background:rgba(78,205,196,.1);border:1px solid rgba(78,205,196,.25);color:var(--teal);font-size:9px;padding:3px 9px;border-radius:20px;letter-spacing:.5px;margin-bottom:9px;font-weight:500}
+.fdot{width:5px;height:5px;border-radius:50%;background:var(--teal);animation:pu 2s infinite}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:.3}}
+.pg-title{font-family:'Playfair Display',serif;font-size:19px;color:var(--dark);margin-bottom:2px}
+.pg-sub{font-size:11px;color:var(--muted);margin-bottom:13px}
+.sec-lbl{font-size:10px;font-weight:500;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;margin:13px 0 7px}
+.chip-row{display:flex;gap:6px;margin-bottom:11px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chip-row::-webkit-scrollbar{display:none}
+.chip{padding:5px 12px;border-radius:20px;font-size:11px;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--muted);white-space:nowrap;transition:all .2s;font-family:'DM Sans',sans-serif}
+.chip.on{background:var(--dark);color:var(--accent);border-color:var(--dark)}
+.ai-box{background:linear-gradient(135deg,rgba(78,205,196,.07),rgba(201,168,76,.07));border:1px solid rgba(78,205,196,.2);border-radius:13px;padding:11px 12px;margin-bottom:11px;display:flex;gap:9px;align-items:flex-start}
+.ai-ico{width:26px;height:26px;border-radius:8px;background:var(--teal);display:flex;align-items:center;justify-content:center;font-size:12px;color:white;flex-shrink:0}
+.ai-body{font-size:11px;color:var(--dark);line-height:1.55}
+.ai-lbl{font-size:9px;color:var(--teal);font-weight:500;letter-spacing:.5px;margin-bottom:2px}
+.card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:13px;margin-bottom:8px;transition:all .22s}
+.card:hover{border-color:var(--gold);box-shadow:var(--shadow)}
+.card.clickable{cursor:pointer}
+.badge{font-size:9px;font-weight:500;padding:2px 9px;border-radius:20px;display:inline-block}
+.b-green{background:#D1FAE5;color:#065F46}
+.b-amber{background:#FEF3C7;color:#92400E}
+.b-red{background:#FEE2E2;color:#991B1B}
+.b-blue{background:#DBEAFE;color:#1E40AF}
+.b-purple{background:#EDE9FE;color:#4C1D95}
+.b-gray{background:#F3F4F6;color:#374151}
+.b-teal{background:rgba(78,205,196,.12);color:#0F766E}
+.btn{width:100%;padding:12px;border:none;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .22s;letter-spacing:.3px}
+.btn-dark{background:var(--dark);color:var(--accent)}
+.btn-dark:hover{background:var(--mid)}
+.btn-outline{background:transparent;color:var(--dark);border:1px solid var(--border);margin-top:6px}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.btn-teal{background:var(--teal);color:white}
+.btn-sm{padding:7px 14px;width:auto;font-size:11px;border-radius:9px}
+.finput{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--dark);background:var(--white);margin-bottom:8px;outline:none;transition:border .2s}
+.finput:focus{border-color:var(--gold)}
+textarea.finput{resize:none;height:68px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.flabel{font-size:10px;color:var(--muted);margin-bottom:3px;display:block}
+.ptrack{height:6px;border-radius:6px;background:var(--border);overflow:hidden}
+.pbar{height:100%;border-radius:6px}
+.pbar.green{background:var(--green)}
+.pbar.amber{background:var(--amber)}
+.pbar.red{background:var(--red)}
+.pbar.teal{background:var(--teal)}
+.cl-item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
+.cl-item:last-child{border-bottom:none}
+.cl-check{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:all .2s}
+.cl-check.done{background:var(--green);border-color:var(--green);color:white;font-size:11px}
+.cl-text{font-size:12px;color:var(--dark);flex:1}
+.cl-text.done-t{text-decoration:line-through;color:var(--muted)}
+.station-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.station-box{border-radius:13px;padding:12px;border:1px solid var(--border);cursor:pointer;transition:all .22s}
+.station-box.libre{background:#F0FDF4;border-color:rgba(82,201,123,.3)}
+.station-box.ocupado{background:#FFFBEE;border-color:rgba(245,158,11,.3)}
+.station-box.limpieza{background:#EFF6FF;border-color:rgba(37,99,235,.25)}
+.station-box:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.station-num{font-family:'Playfair Display',serif;font-size:24px;color:var(--dark);line-height:1}
+.station-who{font-size:11px;color:var(--muted);margin-top:6px}
+.notif-item{display:flex;align-items:flex-start;gap:9px;padding:10px 0;border-bottom:1px solid var(--border)}
+.notif-item:last-child{border-bottom:none}
+.notif-ico{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.notif-title{font-size:12px;font-weight:500;color:var(--dark)}
+.notif-body{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45}
+.notif-time{font-size:10px;color:var(--muted);flex-shrink:0;margin-top:1px}
+.notif-dot{width:7px;height:7px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:4px}
+.av{display:flex;align-items:center;justify-content:center;font-weight:500;color:white;flex-shrink:0}
+.arrive-card{background:var(--dark);border-radius:16px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
+.arrive-card::before{content:'';position:absolute;top:-25px;right:-25px;width:90px;height:90px;border-radius:50%;background:rgba(78,205,196,.08)}
+.arrive-ring{width:50px;height:50px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;color:white;flex-shrink:0;animation:ring 2s infinite}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,.4)}50%{box-shadow:0 0 0 8px rgba(201,168,76,0)}}
+.arrive-name{font-family:'Playfair Display',serif;font-size:16px;color:var(--accent);margin-bottom:2px}
+.arrive-detail{font-size:11px;color:rgba(255,255,255,.45)}
+.arrive-min{font-size:28px;font-weight:500;color:var(--teal);line-height:1}
+.arrive-sublbl{font-size:9px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.5px}
+.tl-slot{display:flex;gap:9px;align-items:flex-start;margin-bottom:7px}
+.tl-time{font-size:10px;color:var(--muted);min-width:36px;padding-top:9px;flex-shrink:0}
+.tl-line{width:1px;background:var(--border);min-height:62px;flex-shrink:0;margin-top:9px}
+.tl-card{flex:1;border-radius:12px;padding:10px 12px;border-left:3px solid transparent;cursor:pointer;transition:all .22s}
+.tl-card:hover{transform:translateX(2px)}
+.tl-card.espera{background:#FFF8EE;border-left-color:var(--amber)}
+.tl-card.proceso{background:#F0FDF4;border-left-color:var(--green)}
+.tl-card.final{background:#F3F4F6;border-left-color:var(--muted)}
+.tl-card.empty{background:rgba(78,205,196,.05);border:1px dashed rgba(78,205,196,.3)}
+.tl-client{font-size:13px;font-weight:500;color:var(--dark)}
+.tl-service{font-size:11px;color:var(--muted);margin-top:1px}
+.tl-meta{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;align-items:center}
+.flow-card{border-radius:14px;padding:12px 13px;margin-bottom:7px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:all .22s;border:1px solid var(--border)}
+.flow-card:hover{border-color:var(--gold)}
+.flow-step{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.flow-info{flex:1}
+.flow-name{font-size:13px;font-weight:500;color:var(--dark)}
+.flow-detail{font-size:11px;color:var(--muted);margin-top:1px}
+.flow-time{font-size:11px;color:var(--muted);flex-shrink:0}
+.tower-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.tower-stat{background:var(--white);border:1px solid var(--border);border-radius:13px;padding:12px}
+.tower-stat.good{background:#F0FDF4;border-color:rgba(82,201,123,.25)}
+.tower-stat.warn{background:#FFFBEE;border-color:rgba(245,158,11,.25)}
+.tower-n{font-family:'Playfair Display',serif;font-size:30px;line-height:1}
+.tower-l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.tower-s{font-size:10px;margin-top:2px}
+.ms-next{background:linear-gradient(135deg,var(--dark),var(--mid));border-radius:16px;padding:16px;margin-bottom:12px;overflow:hidden;position:relative}
+.ms-next::after{content:'';position:absolute;top:-10px;right:10px;width:60px;height:60px;border-radius:50%;background:rgba(201,168,76,.07)}
+.ms-next-lbl{font-size:9px;color:var(--teal);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.ms-client{font-family:'Playfair Display',serif;font-size:18px;color:var(--accent);margin-bottom:2px}
+.ms-service{font-size:12px;color:rgba(255,255,255,.45);margin-bottom:12px}
+.ms-meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.ms-meta-box{background:rgba(255,255,255,.07);border-radius:9px;padding:7px 8px;text-align:center}
+.ms-meta-v{font-size:15px;font-weight:500;color:var(--accent)}
+.ms-meta-l{font-size:9px;color:rgba(255,255,255,.3);margin-top:1px}
+.ins-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.ins-row:last-child{border-bottom:none}
+.ins-ico{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.ins-name{font-size:12px;font-weight:500;color:var(--dark)}
+.ins-qty{font-size:10px;color:var(--muted);margin-top:1px}
+.srv-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:13px;margin-bottom:8px}
+.srv-header{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.srv-ico{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.srv-name{font-size:14px;font-weight:500;color:var(--dark)}
+.srv-time{font-size:11px;color:var(--muted);margin-top:1px}
+.srv-subs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.srv-sub{font-size:10px;padding:3px 9px;border-radius:20px;background:var(--surface);border:1px solid var(--border);color:var(--dark)}
+.time-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:13px;margin-bottom:8px}
+.time-header{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.back-row{display:flex;align-items:center;gap:7px;margin-bottom:13px;cursor:pointer}
+.back-row span{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="sbar"><span class="sbar-t" id="clk">09:41</span><span class="sbar-i">●●● ▮▮▮</span></div>
+  <div class="hdr">
+    <div class="hdr-row">
+      <div class="hdr-logo">NI</div>
+      <div><div class="hdr-brand">Nexus Infinity</div><div class="hdr-sub">Worker Pro · Salón</div></div>
+      <div class="hdr-right">
+        <div class="ai-pill">✦ IA</div>
+        <button class="hdr-btn" onclick="openSub('notificaciones')">🔔</button>
+      </div>
+    </div>
+  </div>
+  <div class="ubar">
+    <div class="ubar-av">AL</div>
+    <div><div class="ubar-name">Ana López</div><div class="ubar-role">Colorista Senior</div></div>
+    <div class="ubar-status">● Disponible</div>
+  </div>
+  <div class="nav">
+    <button class="ntab active" onclick="goTab('dashboard',this)"><span class="ntab-i">🏠</span><span>Inicio</span></button>
+    <button class="ntab" onclick="goTab('agenda',this)"><span class="ntab-i">📅</span><span>Agenda</span></button>
+    <button class="ntab" onclick="goTab('sillones',this)"><span class="ntab-i">💺</span><span>Sillones</span></button>
+    <button class="ntab" onclick="goTab('flujo',this)"><span class="ntab-i">⚡</span><span>Flujo</span></button>
+    <button class="ntab" onclick="goTab('mas',this)"><span class="ntab-i">⋯</span><span>Más</span></button>
+  </div>
+  <div class="screens">
+
+    <!-- DASHBOARD -->
+    <div class="scr active" id="scr-dashboard">
+      <div class="fase"><span class="fdot"></span>FASE 1 · TORRE DE CONTROL</div>
+      <div class="pg-title">Estado del Salón</div>
+      <div class="pg-sub">Sábado 18 de abril · En vivo</div>
+      <div class="tower-grid" id="tower-grid"></div>
+      <div class="ai-box"><div class="ai-ico">✦</div><div class="ai-body"><div class="ai-lbl">IA · RECOMENDACIÓN OPERATIVA</div>Sillón 3 libre 22 min. Asignar cliente Luis R. (espera 18 min) aumentará eficiencia un 35%.</div></div>
+      <div class="sec-lbl">Próximas citas</div>
+      <div id="dash-upcoming"></div>
+      <div class="sec-lbl">Alerta de llegada</div>
+      <div id="arrive-section"></div>
+    </div>
+
+    <!-- AGENDA -->
+    <div class="scr" id="scr-agenda">
+      <div class="fase"><span class="fdot"></span>FASE 1 · AGENDA OPERATIVA</div>
+      <div class="pg-title">Mi Agenda</div>
+      <div class="pg-sub">Hoy · 6 servicios programados</div>
+      <div class="chip-row">
+        <div class="chip on">Mi agenda</div><div class="chip">Ana López</div><div class="chip">Marco C.</div><div class="chip">Sara R.</div>
+      </div>
+      <div class="ai-box"><div class="ai-ico">⏱</div><div class="ai-body"><div class="ai-lbl">IA · AJUSTE EN TIEMPO REAL</div>Retraso en servicio 11:00. Reagendado automáticamente cita 12:30. Cliente notificado.</div></div>
+      <div id="agenda-tl"></div>
+    </div>
+
+    <!-- SILLONES -->
+    <div class="scr" id="scr-sillones">
+      <div class="fase"><span class="fdot"></span>FASE 1 · GESTIÓN FÍSICA</div>
+      <div class="pg-title">Sillones y Estaciones</div>
+      <div class="pg-sub">8 estaciones · 5 ocupadas</div>
+      <div class="ai-box"><div class="ai-ico">💺</div><div class="ai-body"><div class="ai-lbl">IA · OPTIMIZACIÓN</div>Pico de demanda en 45 min. Reasignar sillón 6 (limpieza completada) a Marco C.</div></div>
+      <div class="station-grid" id="station-grid"></div>
+      <div class="sec-lbl">Asignaciones activas</div>
+      <div id="station-assign"></div>
+    </div>
+
+    <!-- FLUJO -->
+    <div class="scr" id="scr-flujo">
+      <div class="fase"><span class="fdot"></span>FASE 2 · FLUJO REAL</div>
+      <div class="pg-title">Flujo del Servicio</div>
+      <div class="pg-sub">Estado de clientes en salón</div>
+      <div class="tower-grid">
+        <div class="tower-stat good"><div class="tower-l">En proceso</div><div class="tower-n" style="color:#16A34A">5</div><div class="tower-s" style="color:#16A34A">activos</div></div>
+        <div class="tower-stat warn"><div class="tower-l">En espera</div><div class="tower-n" style="color:var(--amber)">3</div><div class="tower-s" style="color:var(--amber)">esperando</div></div>
+      </div>
+      <div class="ai-box"><div class="ai-ico">🚨</div><div class="ai-body"><div class="ai-lbl">IA · ALERTA DE RETRASO</div>Andrea Castro lleva 18 min sobre tiempo estimado. Notificando al estilista y siguiente cliente.</div></div>
+      <div id="flujo-list"></div>
+    </div>
+
+    <!-- MAS -->
+    <div class="scr" id="scr-mas">
+      <div class="fase"><span class="fdot"></span>MÓDULOS COMPLETOS</div>
+      <div class="pg-title">Módulos</div>
+      <div class="pg-sub">Selecciona para explorar</div>
+      <div id="mas-grid"></div>
+    </div>
+
+    <!-- SERVICIOS -->
+    <div class="scr" id="scr-servicios">
+      <div class="back-row" onclick="goTab('mas',document.querySelector('.ntab:last-child'))"><span style="font-size:18px;color:var(--muted)">←</span><span>Volver</span></div>
+      <div class="fase"><span class="fdot"></span>FASE 1 · BASE DEL SISTEMA</div>
+      <div class="pg-title">Servicios y Especialidades</div>
+      <div class="pg-sub">Catálogo completo del salón</div>
+      <div class="ai-box"><div class="ai-ico">✦</div><div class="ai-body"><div class="ai-lbl">IA · TIEMPOS ÓPTIMOS</div>Análisis 3 meses: balayage promedia 105 min (no 90). IA sugiere actualizar tiempo estimado.</div></div>
+      <div id="servicios-list"></div>
+      <div class="sec-lbl">Agregar servicio</div>
+      <div class="card">
+        <label class="flabel">Nombre del servicio</label>
+        <input class="finput" placeholder="Ej: Balayage californiano">
+        <div class="frow">
+          <div><label class="flabel">Categoría</label><select class="finput"><option>Coloración</option><option>Corte</option><option>Uñas</option><option>SPA</option><option>Masajes</option></select></div>
+          <div><label class="flabel">Tiempo estimado</label><input class="finput" placeholder="90 min"></div>
+        </div>
+        <label class="flabel">Materiales requeridos</label>
+        <textarea class="finput" placeholder="Tinte, oxidante, guantes, papel aluminio..."></textarea>
+        <button class="btn btn-dark" onclick="alert('Servicio registrado correctamente')">Registrar servicio</button>
+      </div>
+    </div>
+
+    <!-- ESTILISTAS -->
+    <div class="scr" id="scr-estilistas">
+      <div class="back-row" onclick="goTab('mas',document.querySelector('.ntab:last-child'))"><span style="font-size:18px;color:var(--muted)">←</span><span>Volver</span></div>
+      <div class="fase"><span class="fdot"></span>FASE 1 · GESTIÓN EQUIPO</div>
+      <div class="pg-title">Gestión de Estilistas</div>
+      <div class="pg-sub">6 activos hoy · 2 en descanso</div>
+      <div class="chip-row"><div class="chip on">Todos</div><div class="chip">Disponibles</div><div class="chip">Ocupados</div><div class="chip">Descanso</div></div>
+      <div class="ai-box"><div class="ai-ico">⚖️</div><div class="ai-body"><div class="ai-lbl">IA · BALANCEO DE CARGA</div>Marco C. tiene 8 citas (+40% sobre promedio). Redirigir próximas citas de corte a Luis T.</div></div>
+      <div id="estilistas-list"></div>
+    </div>
+
+    <!-- TRAZABILIDAD -->
+    <div class="scr" id="scr-trazabilidad">
+      <div class="back-row" onclick="goTab('mas',document.querySelector('.ntab:last-child'))"><span style="font-size:18px;color:var(--muted)">←</span><span>Volver</span></div>
+      <div class="fase"><span class="fdot"></span>FASE 2 · FIDELIZACIÓN</div>
+      <div class="pg-title">Trazabilidad del Cliente</div>
+      <div class="pg-sub">Historial completo · Lucía Mendoza</div>
+      <div id="trazabilidad-content"></div>
+    </div>
+
+    <!-- CHECKLIST -->
+    <div class="scr" id="scr-checklist">
+      <div class="back-row" onclick="goTab('mas',document.querySelector('.ntab:last-child'))"><span style="font-size:18px;color:var(--muted)">←</span><span>Volver</span></div>
+      <div class="fase"><span class="fdot"></span>FASE 3 · CALIDAD</div>
+      <div class="pg-title">Checklist por Servicio</div>
+      <div class="pg-sub">Balayage · Lucía Mendoza</div>
+      <div class="ai-box"><div class="ai-ico">✅</div><div class="ai-body"><div class="ai-lbl">IA · SUGERENCIA DE PROCESO</div>Lucía prefiere mechas frías. Asegúrate de usar tono cenizo.</div></div>
+      <div id="checklist-content"></div>
+      <div style="margin-top:12px">
+        <button class="btn btn-dark" onclick="alert('Checklist completado y guardado')">Finalizar y guardar</button>
+        <button class="btn btn-outline" onclick="alert('Informe enviado al supervisor')">Enviar informe</button>
+      </div>
+    </div>
+
+    <!-- INSUMOS -->
+    <div class="scr" id="scr-insumos">
+      <div class="back-row" onclick="goTab('mas',document.querySelector('.ntab:last-child'))"><span style="font-size:18px;color:var(--muted)">←</span><span>Volver</span></div>
+      <div class="fase"><span class="fdot"></span>FASE 3 · INVENTARIO</div>
+      <div class="pg-title">Insumos y Materiales</div>
+      <div class="pg-sub">Inventario y solicitudes</div>
+      <div class="ai-box"><div class="ai-ico">📦</div><div class="ai-body"><div class="ai-lbl">IA · PREVENCIÓN DESPERDICIO</div>Para el balayage de hoy necesitas ~80ml de tinte. Stock: 340ml. Suficiente para 4 servicios más.</div></div>
+      <div class="chip-row"><div class="chip on">Inventario</div><div class="chip">Solicitar</div><div class="chip">Historial</div></div>
+      <div id="insumos-inv"></div>
+      <div class="sec-lbl">Solicitar reposición</div>
+      <div class="card">
+        <label class="flabel">Insumo / Material / Herramienta</label>
+        <select class="finput"><option>-- Seleccionar --</option><option>Tinte L'Oreal N7</option><option>Oxidante 20 vol</option><option>Keratina Cadiveu</option><option>Guantes desechables</option><option>Papel aluminio</option><option>Shampoo Wella</option><option>Otro</option></select>
+        <div class="frow">
+          <div><label class="flabel">Cantidad</label><input class="finput" type="number" placeholder="Ej: 2" min="1"></div>
+          <div><label class="flabel">Urgencia</label><select class="finput"><option>Normal</option><option>Alta</option><option>Critica</option></select></div>
+        </div>
+        <label class="flabel">Servicio asociado (opcional)</label>
+        <input class="finput" placeholder="Ej: Balayage Lucia Mendoza">
+        <textarea class="finput" placeholder="Notas adicionales..."></textarea>
+        <button class="btn btn-dark" onclick="alert('Solicitud enviada al almacen')">Enviar solicitud al almacén</button>
+        <button class="btn btn-outline" onclick="alert('Ver historial de solicitudes')">Ver historial</button>
+      </div>
+    </div>
+
+    <!-- TIEMPOS -->
+    <div class="scr" id="scr-tiempos">
+      <div class="back-row" onclick="goTab('mas',document.querySelector('.ntab:last-child'))"><span style="font-size:18px;color:var(--muted)">←</span><span>Volver</span></div>
+      <div class="fase"><span class="fdot"></span>FASE 2 · PRODUCTIVIDAD</div>
+      <div class="pg-title">Control de Tiempos</div>
+      <div class="pg-sub">Estimado vs Real · Hoy</div>
+      <div class="ai-box"><div class="ai-ico">⏱</div><div class="ai-body"><div class="ai-lbl">IA · INEFICIENCIAS</div>Juan M. promedia 18 min extra en alaciados. Se recomienda revisar técnica o ampliar bloque.</div></div>
+      <div id="tiempos-list"></div>
+    </div>
+
+    <!-- NOTIFICACIONES -->
+    <div class="scr" id="scr-notificaciones">
+      <div class="back-row" onclick="goTab('mas',document.querySelector('.ntab:last-child'))"><span style="font-size:18px;color:var(--muted)">←</span><span>Volver</span></div>
+      <div class="fase"><span class="fdot"></span>FASE 2 · COMUNICACIÓN</div>
+      <div class="pg-title">Notificaciones</div>
+      <div class="pg-sub">5 nuevas hoy</div>
+      <div class="chip-row"><div class="chip on">Todas</div><div class="chip">Clientes</div><div class="chip">Insumos</div><div class="chip">Sistema</div></div>
+      <div id="notif-list"></div>
+    </div>
+
+    <!-- MOVIL ESTILISTA -->
+    <div class="scr" id="scr-movil">
+      <div class="back-row" onclick="goTab('mas',document.querySelector('.ntab:last-child'))"><span style="font-size:18px;color:var(--muted)">←</span><span>Volver</span></div>
+      <div class="fase"><span class="fdot"></span>FASE 3 · USO INDIVIDUAL</div>
+      <div class="pg-title">Mi Panel Rápido</div>
+      <div class="pg-sub">Accesos directos para estilista</div>
+      <div id="movil-content"></div>
+    </div>
+
+    <!-- MOTOR IA -->
+    <div class="scr" id="scr-ia">
+      <div class="back-row" onclick="goTab('mas',document.querySelector('.ntab:last-child'))"><span style="font-size:18px;color:var(--muted)">←</span><span>Volver</span></div>
+      <div class="fase"><span class="fdot"></span>TRANSVERSAL · MOTOR IA</div>
+      <div class="pg-title">Motor de IA</div>
+      <div class="pg-sub">Inteligencia activa en todos los módulos</div>
+      <div id="ia-content"></div>
+    </div>
+
+    <!-- FOTOS / GALERIA ATENCIONES -->
+    <div class="scr" id="scr-fotos">
+      <div class="back-row" onclick="goTab('mas',document.querySelector('.ntab:last-child'))"><span style="font-size:18px;color:var(--muted)">&#8592;</span><span>Volver</span></div>
+      <div class="fase"><span class="fdot"></span>FASE 3 &middot; GALERIA</div>
+      <div class="pg-title">Galeria de Atenciones</div>
+      <div class="pg-sub">Fotos antes / durante / despues por cliente</div>
+      <div id="fotos-content"></div>
+    </div>
+
+  </div>
+</div>
+<script>
+// CLOCK
+function tick(){
+  var n=new Date();
+  document.getElementById('clk').textContent=n.getHours()+':'+(n.getMinutes()<10?'0':'')+n.getMinutes();
+}
+tick();setInterval(tick,30000);
+
+// DATA
+var TOWER_STATS=[
+  {lbl:'Sillones ocupados',n:'5/8',s:'3 libres',cls:'good'},
+  {lbl:'En espera',n:'3',s:'18 min prom.',cls:'warn'},
+  {lbl:'Estilistas activos',n:'6',s:'2 en descanso',cls:''},
+  {lbl:'Finalizados hoy',n:'14',s:'Bs. 4,280 generado',cls:''},
+];
+var UPCOMING=[
+  {time:'10:30',client:'Roberto Silva',service:'Corte + Barba',stylist:'Marco C.',sillon:2},
+  {time:'11:00',client:'Maria Garcia',service:'Manicure Gel',stylist:'Sara R.',sillon:5},
+  {time:'13:30',client:'Andrea Castro',service:'Alaciado',stylist:'Juan M.',sillon:4},
+];
+var AGENDA=[
+  {time:'09:00',client:'Lucia Mendoza',service:'Balayage + Corte',dur:'90 min',status:'proceso'},
+  {time:'10:30',client:'Roberto Silva',service:'Corte + Barba',dur:'45 min',status:'espera'},
+  {time:'11:00',client:'Maria Garcia',service:'Manicure Gel',dur:'60 min',status:'espera'},
+  {time:'12:00',client:null,service:'Color completo - Sugerencia IA',dur:'',status:'empty'},
+  {time:'13:30',client:'Andrea Castro',service:'Alaciado Japones',dur:'120 min',status:'espera'},
+  {time:'15:00',client:'Sofia Mora',service:'Pedicure Spa',dur:'60 min',status:'final'},
+];
+var SILLONES=[
+  {n:1,status:'ocupado',stylist:'Ana Lopez',client:'Lucia M.',service:'Balayage',prog:65},
+  {n:2,status:'libre',stylist:'',client:'',service:''},
+  {n:3,status:'limpieza',stylist:'',client:'',service:''},
+  {n:4,status:'ocupado',stylist:'Juan M.',client:'Roberto S.',service:'Corte',prog:80},
+  {n:5,status:'ocupado',stylist:'Sara R.',client:'Valeria T.',service:'Manicure',prog:50},
+  {n:6,status:'libre',stylist:'',client:'',service:''},
+  {n:7,status:'ocupado',stylist:'Marco C.',client:'Pedro R.',service:'Barba',prog:90},
+  {n:8,status:'ocupado',stylist:'Carmen P.',client:'Elena V.',service:'Color',prog:35},
+];
+var FLUJO=[
+  {name:'Lucia Mendoza',service:'Balayage',stylist:'Ana Lopez',sillon:1,state:'proceso',prog:65,rem:'31 min',dot:'green'},
+  {name:'Pedro Rojas',service:'Barba',stylist:'Marco C.',sillon:7,state:'proceso',prog:90,rem:'5 min',dot:'green'},
+  {name:'Andrea Castro',service:'Alaciado',stylist:'Juan M.',sillon:4,state:'proceso',prog:45,rem:'66 min',dot:'amber'},
+  {name:'Luis Romero',service:'En espera',stylist:'',sillon:0,state:'espera',prog:0,rem:'18 min esp.',dot:'red'},
+  {name:'Valeria Torres',service:'Manicure',stylist:'Sara R.',sillon:5,state:'proceso',prog:50,rem:'30 min',dot:'green'},
+];
+var SERVICIOS=[
+  {ico:'🎨',name:'Coloracion',time:'90 min',subs:['Tinte completo','Balayage','Highlights','Mechas','Raiz'],mats:'Tinte profesional, oxidante 20/30 vol, guantes, papel aluminio, capa, pincel'},
+  {ico:'✂️',name:'Corte',time:'30-45 min',subs:['Corte clasico','Corte mujer','Degradado','Fade','Corte ninos'],mats:'Tijeras, peine, capa, spray agua, secador'},
+  {ico:'💅',name:'Unas',time:'60 min',subs:['Manicure clasico','Manicure gel','Pedicure','Acrilico','Nail art'],mats:'Limas, quitaesmalte, gel UV, lampara, crema'},
+  {ico:'🧖',name:'SPA y Tratamientos',time:'60-120 min',subs:['Keratina','Alaciado japones','Hidratacion','Brillo'],mats:'Keratina, plancha, shampoo especial, mascarilla'},
+  {ico:'💆',name:'Masajes',time:'45-90 min',subs:['Masaje relajante','Masaje capilar'],mats:'Aceites esenciales, toallas'},
+];
+var ESTILISTAS=[
+  {init:'AL',name:'Ana Lopez',role:'Colorista Senior',color:'#7C3AED',status:'disponible',citas:6,esp:['Coloracion','Balayage','Corte']},
+  {init:'MC',name:'Marco Castillo',role:'Barbero Master',color:'#1D4ED8',status:'ocupado',citas:8,esp:['Barba','Corte Hombre','Fade']},
+  {init:'SR',name:'Sara Rodriguez',role:'Especialista Unas',color:'#DB2777',status:'disponible',citas:5,esp:['Manicure','Pedicure','Gel']},
+  {init:'JM',name:'Juan Morales',role:'Estilista',color:'#059669',status:'ocupado',citas:4,esp:['Corte','Alaciado','Peinado']},
+  {init:'CP',name:'Carmen Perez',role:'Colorista',color:'#D97706',status:'descanso',citas:3,esp:['Highlights','Tinte']},
+  {init:'LT',name:'Luis Torres',role:'Barbero',color:'#DC2626',status:'disponible',citas:5,esp:['Corte','Barba']},
+];
+var TIEMPOS_DATA=[
+  {init:'AL',name:'Ana Lopez - Balayage',color:'#7C3AED',est:90,real:97,diff:'+7 min',cls:'warn'},
+  {init:'MC',name:'Marco C. - Corte Hombre',color:'#1D4ED8',est:30,real:27,diff:'-3 min',cls:'good'},
+  {init:'SR',name:'Sara R. - Manicure Gel',color:'#DB2777',est:60,real:60,diff:'exacto',cls:''},
+  {init:'JM',name:'Juan M. - Alaciado',color:'#059669',est:120,real:138,diff:'+18 min',cls:'crit'},
+  {init:'CP',name:'Carmen P. - Highlights',color:'#D97706',est:90,real:84,diff:'-6 min',cls:'good'},
+];
+var CHECKLIST_ITEMS=[
+  {text:'Revisar historial del cliente y preferencias',done:true},
+  {text:'Preparar insumos y materiales necesarios',done:true},
+  {text:'Verificar alergias o sensibilidades previas',done:true},
+  {text:'Aplicar prueba de mecha (si aplica)',done:false},
+  {text:'Proteger ropa del cliente con capa y toalla',done:false},
+  {text:'Aplicar producto segun tecnica requerida',done:false},
+  {text:'Controlar tiempo de exposicion',done:false},
+  {text:'Enjuagar y aplicar tratamiento post-color',done:false},
+  {text:'Verificar resultado con cliente',done:false},
+  {text:'Registrar productos y cantidades usadas',done:false},
+  {text:'Ofrecer productos de mantenimiento',done:false},
+];
+var INSUMOS_INV=[
+  {ico:'🧴',name:"Tinte L'Oreal N7",detail:'Coloracion',stock:'ok',qty:'18 ud',bg:'#D1FAE5'},
+  {ico:'🧪',name:'Oxidante 20 vol',detail:'Activador',stock:'low',qty:'4 ud',bg:'#FEF3C7'},
+  {ico:'💊',name:'Keratina Cadiveu',detail:'Tratamiento',stock:'out',qty:'0 ud',bg:'#FEE2E2'},
+  {ico:'🧤',name:'Guantes desechables',detail:'Proteccion',stock:'low',qty:'1 caja',bg:'#FEF3C7'},
+  {ico:'📄',name:'Papel aluminio',detail:'Mechas',stock:'ok',qty:'3 rollos',bg:'#D1FAE5'},
+  {ico:'🫧',name:'Shampoo Wella',detail:'Limpieza',stock:'low',qty:'2 ud',bg:'#FEF3C7'},
+];
+var NOTIFS=[
+  {ico:'🔔',bg:'#FEF3C7',title:'Cliente proximo: Lucia Mendoza',body:'Llega en 8 minutos. Sillon 1 asignado. Preparar insumos balayage.',time:'hace 2 min',unread:true},
+  {ico:'📦',bg:'#FEE2E2',title:'Keratina Cadiveu agotada',body:'Stock en cero. Solicitud automatica enviada al almacen.',time:'hace 15 min',unread:true},
+  {ico:'⚡',bg:'#DBEAFE',title:'Retraso en sillon 4',body:'Juan M. lleva 18 min extra en alaciado. Cliente siguiente notificado.',time:'hace 22 min',unread:true},
+  {ico:'✅',bg:'#D1FAE5',title:'Solicitud insumos aprobada',body:'Oxidante 20 vol (10 ud) aprobado. Retiro en almacen.',time:'hace 1 hora',unread:false},
+  {ico:'📅',bg:'#EDE9FE',title:'Nueva cita asignada',body:'Ana Ruiz agregada para las 16:30. Pedicure spa. Sillon 2.',time:'hace 2 horas',unread:false},
+];
+var MAS_MODULES=[
+  {id:'servicios',ico:'⚙️',label:'Servicios y Especialidades',desc:'Catalogo, tiempos y materiales',fase:'Fase 1'},
+  {id:'estilistas',ico:'✂️',label:'Gestion de Estilistas',desc:'Registro, horarios y carga de trabajo',fase:'Fase 1'},
+  {id:'trazabilidad',ico:'📋',label:'Trazabilidad del Cliente',desc:'Historial, preferencias y upsell IA',fase:'Fase 2'},
+  {id:'checklist',ico:'✅',label:'Checklist por Servicio',desc:'Estandarizacion y control de calidad',fase:'Fase 3'},
+  {id:'insumos',ico:'📦',label:'Insumos y Materiales',desc:'Inventario, solicitudes y desperdicio',fase:'Fase 3'},
+  {id:'tiempos',ico:'⏱',label:'Control de Tiempos',desc:'Estimado vs Real e ineficiencias',fase:'Fase 2'},
+  {id:'notificaciones',ico:'🔔',label:'Notificaciones',desc:'Avisos internos, clientes e insumos',fase:'Fase 2'},
+  {id:'movil',ico:'📱',label:'Modulo Movil Estilista',desc:'Panel rapido y accesos directos',fase:'Fase 3'},
+  {id:'ia',ico:'✦',label:'Motor de IA',desc:'Inteligencia transversal y analisis',fase:'Transversal'},
+  {id:'fotos',ico:'📸',label:'Galeria de Atenciones',desc:'Fotos antes/durante/despues por cliente y area',fase:'Fase 3'},
+];
+
+// NAVIGATION
+function goTab(id,tab){
+  document.querySelectorAll('.scr').forEach(function(s){s.classList.remove('active');});
+  document.querySelectorAll('.ntab').forEach(function(t){t.classList.remove('active');});
+  document.getElementById('scr-'+id).classList.add('active');
+  if(tab) tab.classList.add('active');
+}
+function openSub(id){
+  var renders={servicios:renderServicios,estilistas:renderEstilistas,trazabilidad:renderTrazabilidad,checklist:renderChecklist,insumos:renderInsumos,tiempos:renderTiempos,notificaciones:renderNotifs,movil:renderMovil,ia:renderIA,fotos:renderFotos};
+  if(renders[id]) renders[id]();
+  document.querySelectorAll('.scr').forEach(function(s){s.classList.remove('active');});
+  document.getElementById('scr-'+id).classList.add('active');
+}
+document.addEventListener('click',function(e){
+  if(e.target.classList.contains('chip')){
+    var row=e.target.closest('.chip-row');
+    if(row){row.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});e.target.classList.add('on');}
+  }
+});
+
+// RENDERS
+function renderTowerGrid(){
+  var c=document.getElementById('tower-grid');
+  var html='';
+  for(var i=0;i<TOWER_STATS.length;i++){
+    var s=TOWER_STATS[i];
+    var col=s.cls==='good'?'color:#16A34A':s.cls==='warn'?'color:var(--amber)':'';
+    html+='<div class="tower-stat '+s.cls+'"><div class="tower-l">'+s.lbl+'</div><div class="tower-n" style="'+col+'">'+s.n+'</div><div class="tower-s">'+s.s+'</div></div>';
+  }
+  c.innerHTML=html;
+}
+function renderUpcoming(){
+  var c=document.getElementById('dash-upcoming');
+  var html='';
+  for(var i=0;i<UPCOMING.length;i++){
+    var u=UPCOMING[i];
+    var hh=u.time.split(':')[0]; var mm=u.time.split(':')[1];
+    html+='<div class="card" style="display:flex;align-items:center;gap:10px;margin-bottom:7px;padding:11px 13px">';
+    html+='<div style="background:var(--surface);border-radius:9px;padding:5px 8px;text-align:center;flex-shrink:0;min-width:44px"><div style="font-size:14px;font-weight:500;color:var(--dark)">'+hh+'</div><div style="font-size:9px;color:var(--muted)">'+mm+'</div></div>';
+    html+='<div style="flex:1"><div style="font-size:13px;font-weight:500;color:var(--dark)">'+u.client+'</div><div style="font-size:10px;color:var(--muted);margin-top:1px">'+u.service+' &middot; '+u.stylist+' &middot; Sillon '+u.sillon+'</div></div>';
+    html+='<span class="badge b-amber">En espera</span></div>';
+  }
+  c.innerHTML=html;
+}
+function renderArrive(){
+  var c=document.getElementById('arrive-section');
+  c.innerHTML='<div class="arrive-card"><div style="display:flex;align-items:center;gap:12px;margin-bottom:12px"><div class="arrive-ring">LM</div><div style="flex:1"><div class="arrive-name">Lucia Mendoza</div><div class="arrive-detail">Balayage + Corte &middot; Ana Lopez</div></div><div style="text-align:right"><div class="arrive-min">8</div><div class="arrive-sublbl">minutos</div></div></div><div style="background:rgba(78,205,196,.1);border:1px solid rgba(78,205,196,.2);border-radius:9px;padding:8px 10px;font-size:10px;color:var(--teal)"><strong>IA:</strong> Suele llegar 5 min tarde. Tiempo real estimado: 13 minutos.</div><div style="display:flex;gap:7px;margin-top:10px"><button class="btn btn-teal btn-sm" onclick="alert(\'Sillon 1 preparado\')">Preparar sillon 1</button><button class="btn btn-outline btn-sm" onclick="alert(\'Insumos solicitados\')">Pedir insumos</button></div></div>';
+}
+function renderAgendaTL(){
+  var c=document.getElementById('agenda-tl');
+  var sm={proceso:'En proceso',espera:'Confirmado',final:'Finalizado'};
+  var sc={proceso:'b-green',espera:'b-amber',final:'b-gray'};
+  var html='';
+  for(var i=0;i<AGENDA.length;i++){
+    var a=AGENDA[i];
+    if(a.status==='empty'){
+      html+='<div class="tl-slot"><div class="tl-time">'+a.time+'</div><div class="tl-line"></div><div class="tl-card empty" style="border-radius:12px;padding:10px 12px"><div style="font-size:11px;color:var(--teal)">&#10022; IA sugiere: '+a.service+'</div></div></div>';
+    } else {
+      html+='<div class="tl-slot"><div class="tl-time">'+a.time+'</div><div class="tl-line"></div><div class="tl-card '+a.status+'"><div class="tl-client">'+a.client+'</div><div class="tl-service">'+a.service+'</div><div class="tl-meta"><span style="font-size:10px;color:var(--muted);background:rgba(0,0,0,.05);padding:2px 8px;border-radius:20px">&#9200; '+a.dur+'</span><span class="badge '+sc[a.status]+'">'+sm[a.status]+'</span></div></div></div>';
+    }
+  }
+  c.innerHTML=html;
+}
+function renderStations(){
+  var c=document.getElementById('station-grid');
+  var lbl={ocupado:'Ocupado',libre:'Libre',limpieza:'Limpieza'};
+  var bc={ocupado:'b-amber',libre:'b-green',limpieza:'b-blue'};
+  var html='';
+  for(var i=0;i<SILLONES.length;i++){
+    var s=SILLONES[i];
+    html+='<div class="station-box '+s.status+'" onclick="alert(\'Sillon '+s.n+': '+lbl[s.status]+'\')">';
+    html+='<div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="station-num">'+s.n+'</div><span class="badge '+bc[s.status]+'">'+lbl[s.status]+'</span></div>';
+    if(s.stylist){
+      html+='<div class="station-who">&#9984; '+s.stylist+'<br>&#128100; '+s.client+'</div>';
+      html+='<div class="ptrack" style="margin-top:7px"><div class="pbar '+(s.prog>70?'green':'amber')+'" style="width:'+s.prog+'%"></div></div>';
+    } else {
+      html+='<div class="station-who">'+(s.status==='limpieza'?'En preparacion':'Sin asignar')+'</div>';
+    }
+    html+='</div>';
+  }
+  c.innerHTML=html;
+  var c2=document.getElementById('station-assign');
+  var h2='';
+  for(var j=0;j<SILLONES.length;j++){
+    var s2=SILLONES[j];
+    if(s2.status==='ocupado'){
+      h2+='<div class="card" style="display:flex;align-items:center;gap:9px;padding:10px 12px;margin-bottom:6px">';
+      h2+='<div style="width:32px;height:32px;border-radius:10px;background:var(--dark);display:flex;align-items:center;justify-content:center;font-family:serif;font-size:16px;color:var(--accent)">'+s2.n+'</div>';
+      h2+='<div style="flex:1"><div style="font-size:12px;font-weight:500;color:var(--dark)">'+s2.stylist+' &rarr; '+s2.client+'</div><div style="font-size:10px;color:var(--muted);margin-top:1px">'+s2.service+'</div></div>';
+      h2+='<div class="ptrack" style="width:60px"><div class="pbar green" style="width:'+s2.prog+'%"></div></div>';
+      h2+='</div>';
+    }
+  }
+  c2.innerHTML=h2;
+}
+function renderFlujo(){
+  var c=document.getElementById('flujo-list');
+  var dotColor={green:'var(--green)',amber:'var(--amber)',red:'var(--red)'};
+  var html='';
+  for(var i=0;i<FLUJO.length;i++){
+    var f=FLUJO[i];
+    var anim=f.dot!=='green'?'animation:pu 1.4s infinite':'';
+    var barCls=f.dot==='amber'?'amber':f.dot==='red'?'red':'green';
+    html+='<div class="flow-card">';
+    html+='<div class="flow-step" style="background:'+(f.dot==='green'?'rgba(82,201,123,.15)':f.dot==='amber'?'rgba(245,158,11,.12)':'rgba(224,85,85,.12)')+'"><div style="width:10px;height:10px;border-radius:50%;background:'+dotColor[f.dot]+';'+anim+'"></div></div>';
+    html+='<div class="flow-info"><div class="flow-name">'+f.name+'</div>';
+    html+='<div class="flow-detail">'+(f.state==='espera'?'En espera de sillon':'&#9984; '+f.service+(f.stylist?' &middot; '+f.stylist:'')+(f.sillon?' &middot; Sillon '+f.sillon:''))+'</div>';
+    if(f.prog>0) html+='<div class="ptrack" style="margin-top:5px"><div class="pbar '+barCls+'" style="width:'+f.prog+'%"></div></div>';
+    html+='</div><div class="flow-time">'+f.rem+'</div></div>';
+  }
+  c.innerHTML=html;
+}
+function renderServicios(){
+  var c=document.getElementById('servicios-list');
+  var html='';
+  for(var i=0;i<SERVICIOS.length;i++){
+    var s=SERVICIOS[i];
+    var tags='';
+    for(var j=0;j<s.subs.length;j++) tags+='<div class="srv-sub">'+s.subs[j]+'</div>';
+    html+='<div class="srv-card"><div class="srv-header"><div class="srv-ico" style="background:var(--surface)">'+s.ico+'</div><div><div class="srv-name">'+s.name+'</div><div class="srv-time">&#9200; '+s.time+'</div></div></div><div class="srv-subs">'+tags+'</div><div style="font-size:11px;color:var(--muted)">&#128230; '+s.mats+'</div></div>';
+  }
+  c.innerHTML=html;
+}
+function renderEstilistas(){
+  var c=document.getElementById('estilistas-list');
+  var sc={disponible:'b-green',ocupado:'b-amber',descanso:'b-gray'};
+  var sl={disponible:'Disponible',ocupado:'Ocupado',descanso:'Descanso'};
+  var html='';
+  for(var i=0;i<ESTILISTAS.length;i++){
+    var e=ESTILISTAS[i];
+    var tags='';
+    for(var j=0;j<e.esp.length;j++) tags+='<span style="font-size:10px;padding:3px 9px;border-radius:20px;background:var(--surface);border:1px solid var(--border)">'+e.esp[j]+'</span>';
+    html+='<div class="card clickable">';
+    html+='<div style="display:flex;align-items:center;gap:10px;margin-bottom:9px"><div class="av" style="width:44px;height:44px;border-radius:13px;background:'+e.color+';font-size:14px">'+e.init+'</div><div style="flex:1"><div style="font-size:14px;font-weight:500;color:var(--dark)">'+e.name+'</div><div style="font-size:11px;color:var(--muted);margin-top:1px">'+e.role+'</div></div><span class="badge '+sc[e.status]+'">'+sl[e.status]+'</span></div>';
+    html+='<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:9px">'+tags+'</div>';
+    html+='<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;color:var(--muted)">Citas hoy: <strong style="color:var(--dark)">'+e.citas+'</strong></span>';
+    html+='<div style="display:flex;gap:6px"><button class="btn btn-sm btn-outline" onclick="alert(\'Ver agenda de '+e.name+'\')">Ver agenda</button><button class="btn btn-sm btn-dark" onclick="alert(\'Asignar cita a '+e.name+'\')">Asignar</button></div></div>';
+    html+='</div>';
+  }
+  c.innerHTML=html;
+}
+function renderTrazabilidad(){
+  var c=document.getElementById('trazabilidad-content');
+  var visits=[
+    {d:'12',m:'Abr',s:'Balayage + Corte',p:'Bs. 320',est:'Ana Lopez'},
+    {d:'15',m:'Mar',s:'Highlights',p:'Bs. 280',est:'Ana Lopez'},
+    {d:'02',m:'Feb',s:'Color + Corte',p:'Bs. 210',est:'Carmen P.'},
+  ];
+  var prefs=[
+    ['Color preferido','Rubio cenizo frio'],
+    ['Tecnica favorita','Balayage froid'],
+    ['Productos usados','Loreal Blond Studio'],
+    ['Sensibilidades','Ninguna detectada'],
+    ['Nota del estilista','Prefiere poco volumen'],
+  ];
+
+  // ── CLIENT HEADER ──
+  var html='<div style="background:linear-gradient(135deg,var(--dark),var(--mid));border-radius:16px;padding:15px;margin-bottom:12px">';
+  html+='<div style="display:flex;align-items:center;gap:10px;margin-bottom:13px">';
+  html+='<div style="width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:rgba(201,168,76,.2);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;color:white">LM</div>';
+  html+='<div><div style="font-size:16px;font-family:serif;color:var(--accent)">Lucia Mendoza</div>';
+  html+='<div style="font-size:10px;color:rgba(255,255,255,.38)">Cliente desde Enero 2022 &middot; 34 visitas</div></div></div>';
+  html+='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px">';
+  var stats=[['34','Visitas'],['Bs.287','Ticket prom.'],['98%','Puntualidad']];
+  for(var i=0;i<stats.length;i++) html+='<div style="background:rgba(255,255,255,.07);border-radius:9px;padding:8px;text-align:center"><div style="font-size:16px;font-weight:500;color:var(--accent)">'+stats[i][0]+'</div><div style="font-size:9px;color:rgba(255,255,255,.35);margin-top:1px">'+stats[i][1]+'</div></div>';
+  html+='</div></div>';
+
+  // ── MAPA DE TRAYECTORIA ──
+  html+='<div class="sec-lbl">&#128205; Trayectoria en tiempo real</div>';
+  html+='<div id="traz-map-card" style="background:var(--white);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:10px">';
+
+  // ETA bar
+  html+='<div style="background:var(--dark);padding:12px 14px;display:flex;align-items:center;justify-content:space-between">';
+  html+='<div style="display:flex;align-items:center;gap:8px">';
+  html+='<div style="width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pu 1.2s infinite"></div>';
+  html+='<div style="font-size:11px;color:rgba(255,255,255,.6)">Cliente en camino</div></div>';
+  html+='<div style="display:flex;align-items:baseline;gap:4px">';
+  html+='<div id="traz-eta-min" style="font-family:serif;font-size:26px;color:var(--teal);line-height:1">8</div>';
+  html+='<div style="font-size:10px;color:rgba(255,255,255,.4)">min restantes</div></div></div>';
+
+  // SVG Map
+  html+='<div style="position:relative;background:#e8e0d4">';
+  html+='<svg id="traz-map-svg" viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block">';
+
+  // Road grid background
+  html+='<rect width="380" height="230" fill="#e8e0d4"/>';
+  // Manzanas / bloques
+  var blocks=[
+    {x:10,y:10,w:80,h:55},{x:100,y:10,w:65,h:55},{x:175,y:10,w:70,h:55},{x:255,y:10,w:55,h:55},{x:320,y:10,w:50,h:55},
+    {x:10,y:75,w:50,h:50},{x:70,y:75,w:60,h:50},{x:140,y:75,w:55,h:50},{x:205,y:75,w:65,h:50},{x:280,y:75,w:90,h:50},
+    {x:10,y:135,w:70,h:50},{x:90,y:135,w:55,h:50},{x:155,y:135,w:70,h:50},{x:235,y:135,w:60,h:50},{x:305,y:135,w:65,h:50},
+    {x:10,y:195,w:55,h:30},{x:75,y:195,w:80,h:30},{x:165,y:195,w:55,h:30},{x:230,y:195,w:70,h:30},{x:310,y:195,w:60,h:30},
+  ];
+  for(var b=0;b<blocks.length;b++){
+    var bl=blocks[b];
+    html+='<rect x="'+bl.x+'" y="'+bl.y+'" width="'+bl.w+'" height="'+bl.h+'" rx="3" fill="#d4c9b8" stroke="#c8bba6" stroke-width="0.5"/>';
+  }
+  // Avenidas (calles)
+  html+='<line x1="0" y1="67" x2="380" y2="67" stroke="#f5f0e8" stroke-width="7"/>';
+  html+='<line x1="0" y1="127" x2="380" y2="127" stroke="#f5f0e8" stroke-width="7"/>';
+  html+='<line x1="0" y1="187" x2="380" y2="187" stroke="#f5f0e8" stroke-width="5"/>';
+  html+='<line x1="65" y1="0" x2="65" y2="230" stroke="#f5f0e8" stroke-width="5"/>';
+  html+='<line x1="165" y1="0" x2="165" y2="230" stroke="#f5f0e8" stroke-width="7"/>';
+  html+='<line x1="275" y1="0" x2="275" y2="230" stroke="#f5f0e8" stroke-width="5"/>';
+  // Lineas de carril
+  html+='<line x1="0" y1="67" x2="380" y2="67" stroke="#e8e3d8" stroke-width="1" stroke-dasharray="8,6"/>';
+  html+='<line x1="0" y1="127" x2="380" y2="127" stroke="#e8e3d8" stroke-width="1" stroke-dasharray="8,6"/>';
+
+  // Ruta recorrida (linea solida teal)
+  html+='<polyline id="traz-route-done" points="30,210 30,127 165,127 165,67 290,67" fill="none" stroke="#4ECDC4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
+  // Ruta pendiente (linea punteada dorada)
+  html+='<polyline points="290,67 290,40 340,40" fill="none" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4"/>';
+
+  // Etiquetas de calles
+  html+='<text x="168" y="123" font-size="7" fill="#a09888" font-family="sans-serif">Av. Principal</text>';
+  html+='<text x="168" y="63" font-size="7" fill="#a09888" font-family="sans-serif">Calle 3</text>';
+  html+='<text x="5" y="145" font-size="6" fill="#b0a898" font-family="sans-serif" transform="rotate(-90,12,155)">Calle Norte</text>';
+
+  // Punto SALON (destino) - estrella dorada
+  html+='<circle cx="340" cy="40" r="13" fill="#1A1A2E" stroke="#C9A84C" stroke-width="2"/>';
+  html+='<text x="340" y="44" text-anchor="middle" font-size="12">&#9984;</text>';
+  html+='<rect x="315" y="54" width="50" height="14" rx="4" fill="#1A1A2E" opacity="0.85"/>';
+  html+='<text x="340" y="64" text-anchor="middle" font-size="8" fill="#E8C97A" font-family="sans-serif">SALON NI</text>';
+
+  // Punto INICIO (origen) - casa
+  html+='<circle cx="30" cy="210" r="10" fill="#7C3AED" stroke="white" stroke-width="1.5"/>';
+  html+='<text x="30" y="214" text-anchor="middle" font-size="10" fill="white">&#127968;</text>';
+  html+='<rect x="5" y="220" width="50" height="13" rx="4" fill="#7C3AED" opacity="0.85"/>';
+  html+='<text x="30" y="229" text-anchor="middle" font-size="7.5" fill="white" font-family="sans-serif">Casa LM</text>';
+
+  // CLIENTE animado (circulo teal que se mueve por la ruta)
+  html+='<circle id="traz-dot" cx="30" cy="210" r="7" fill="#4ECDC4" stroke="white" stroke-width="2">';
+  html+='<animate attributeName="cx" values="30;30;165;165;290;290;340" keyTimes="0;0.15;0.45;0.6;0.8;0.88;1" dur="12s" repeatCount="indefinite"/>';
+  html+='<animate attributeName="cy" values="210;127;127;67;67;40;40" keyTimes="0;0.15;0.45;0.6;0.8;0.88;1" dur="12s" repeatCount="indefinite"/>';
+  html+='</circle>';
+
+  // Pulso alrededor del cliente
+  html+='<circle id="traz-pulse" cx="30" cy="210" r="7" fill="none" stroke="#4ECDC4" stroke-width="1.5" opacity="0.6">';
+  html+='<animate attributeName="cx" values="30;30;165;165;290;290;340" keyTimes="0;0.15;0.45;0.6;0.8;0.88;1" dur="12s" repeatCount="indefinite"/>';
+  html+='<animate attributeName="cy" values="210;127;127;67;67;40;40" keyTimes="0;0.15;0.45;0.6;0.8;0.88;1" dur="12s" repeatCount="indefinite"/>';
+  html+='<animate attributeName="r" values="7;14;7" dur="1.5s" repeatCount="indefinite"/>';
+  html+='<animate attributeName="opacity" values="0.6;0;0.6" dur="1.5s" repeatCount="indefinite"/>';
+  html+='</circle>';
+
+  // Label flotante encima del cliente
+  html+='<g id="traz-label">';
+  html+='<animate attributeName="opacity" values="1;1;1;1;1;1;0.8" keyTimes="0;0.15;0.45;0.6;0.8;0.88;1" dur="12s" repeatCount="indefinite"/>';
+  html+='</g>';
+
+  // Hitos de la ruta
+  var waypoints=[{x:30,y:127,lbl:'Av. Norte'},{x:165,y:127,lbl:'Cruce Ppal'},{x:165,y:67,lbl:'Calle 3'}];
+  for(var w=0;w<waypoints.length;w++){
+    html+='<circle cx="'+waypoints[w].x+'" cy="'+waypoints[w].y+'" r="4" fill="#4ECDC4" stroke="white" stroke-width="1.2"/>';
+  }
+
+  // Leyenda
+  html+='<rect x="8" y="170" width="98" height="18" rx="4" fill="white" opacity="0.82"/>';
+  html+='<line x1="13" y1="179" x2="28" y2="179" stroke="#4ECDC4" stroke-width="2.5"/>';
+  html+='<text x="33" y="182" font-size="7.5" fill="#555" font-family="sans-serif">Recorrido</text>';
+  html+='<line x1="65" y1="179" x2="78" y2="179" stroke="#C9A84C" stroke-width="2" stroke-dasharray="4,3"/>';
+  html+='<text x="83" y="182" font-size="7.5" fill="#555" font-family="sans-serif">Ruta</text>';
+
+  html+='</svg></div>';
+
+  // ETA detail strip
+  html+='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-top:1px solid var(--border)">';
+  html+='<div style="padding:10px 12px;text-align:center;border-right:1px solid var(--border)">';
+  html+='<div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px">Distancia</div>';
+  html+='<div style="font-size:15px;font-weight:500;color:var(--dark)">2.4 km</div></div>';
+  html+='<div style="padding:10px 12px;text-align:center;border-right:1px solid var(--border)">';
+  html+='<div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px">Llegada est.</div>';
+  html+='<div style="font-size:15px;font-weight:500;color:var(--teal)" id="traz-hora-llegada">09:49</div></div>';
+  html+='<div style="padding:10px 12px;text-align:center">';
+  html+='<div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px">Patron</div>';
+  html+='<div style="font-size:15px;font-weight:500;color:var(--amber)">+5 min</div></div>';
+  html+='</div>';
+
+  // IA prediction
+  html+='<div style="padding:10px 13px 12px;border-top:1px solid var(--border);background:rgba(78,205,196,.04)">';
+  html+='<div style="font-size:9px;color:var(--teal);font-weight:500;letter-spacing:.5px;margin-bottom:3px">&#10022; IA &middot; PREDICCION DE LLEGADA</div>';
+  html+='<div style="font-size:11px;color:var(--dark);line-height:1.5">Lucia suele llegar 5 min tarde (historico 28 visitas). Llegada real estimada: <strong>09:54</strong>. Sillon 1 preparado con anticipacion.</div>';
+  html+='</div></div>';
+
+  // Progress bar de trayecto
+  html+='<div style="margin-bottom:12px;padding:10px 13px;background:var(--white);border:1px solid var(--border);border-radius:13px">';
+  html+='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px">';
+  html+='<div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;border-radius:50%;background:#7C3AED"></div><div style="font-size:11px;color:var(--dark);font-weight:500">Casa de Lucia</div></div>';
+  html+='<div style="font-size:10px;color:var(--muted)" id="traz-pct-lbl">65% completado</div>';
+  html+='<div style="display:flex;align-items:center;gap:6px"><div style="font-size:11px;color:var(--dark);font-weight:500">Salon NI</div><div style="width:8px;height:8px;border-radius:50%;background:#C9A84C"></div></div></div>';
+  html+='<div class="ptrack"><div class="pbar teal" id="traz-prog-bar" style="width:65%"></div></div>';
+  html+='<div style="display:flex;justify-content:space-between;margin-top:5px">';
+  html+='<div style="font-size:9px;color:var(--muted)">Inicio: 09:38</div>';
+  html+='<div style="font-size:9px;color:var(--teal);font-weight:500">En camino</div>';
+  html+='<div style="font-size:9px;color:var(--muted)">Est. llegada: 09:49</div></div></div>';
+
+  // AI box
+  html+='<div class="ai-box"><div class="ai-ico">&#128161;</div><div class="ai-body"><div class="ai-lbl">IA &middot; UPSELL PERSONALIZADO</div>Lucia acepta tratamientos de brillo en el 87% de visitas. Sugerir Serum Reparador hoy.</div></div>';
+
+  // Prefs
+  html+='<div class="sec-lbl">Preferencias detectadas</div><div class="card" style="margin-bottom:8px">';
+  for(var j=0;j<prefs.length;j++) html+='<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px"><span style="color:var(--muted)">'+prefs[j][0]+'</span><span style="font-weight:500;color:var(--dark)">'+prefs[j][1]+'</span></div>';
+  html+='</div>';
+
+  // Visits
+  html+='<div class="sec-lbl">Ultimas visitas</div>';
+  for(var k=0;k<visits.length;k++){
+    var v=visits[k];
+    html+='<div class="card" style="display:flex;gap:10px;align-items:flex-start;padding:11px 12px;margin-bottom:7px">';
+    html+='<div style="background:var(--surface);border-radius:9px;padding:5px 8px;text-align:center;min-width:42px;flex-shrink:0"><div style="font-size:16px;font-weight:500;color:var(--dark)">'+v.d+'</div><div style="font-size:9px;color:var(--muted)">'+v.m+'</div></div>';
+    html+='<div style="flex:1"><div style="font-size:13px;font-weight:500;color:var(--dark)">'+v.s+'</div><div style="font-size:10px;color:var(--muted);margin-top:2px">&#9984; '+v.est+'</div></div>';
+    html+='<div style="font-size:13px;font-weight:500;color:var(--green)">'+v.p+'</div></div>';
+  }
+  c.innerHTML=html;
+
+  // ── ETA LIVE COUNTDOWN ──
+  if(window._trazTimer) clearInterval(window._trazTimer);
+  var etaSeconds=8*60;
+  function updateETA(){
+    var minEl=document.getElementById('traz-eta-min');
+    var horaEl=document.getElementById('traz-hora-llegada');
+    var barEl=document.getElementById('traz-prog-bar');
+    var pctEl=document.getElementById('traz-pct-lbl');
+    if(!minEl) return;
+    var totalSeg=8*60;
+    var elapsed=totalSeg-etaSeconds;
+    var pct=Math.min(100,Math.round(65+(elapsed/totalSeg)*35));
+    var minsLeft=Math.max(0,Math.floor(etaSeconds/60));
+    var secsLeft=etaSeconds%60;
+    minEl.textContent=minsLeft+(secsLeft>0?':'+('0'+secsLeft).slice(-2):'');
+    if(pctEl) pctEl.textContent=pct+'% completado';
+    if(barEl) barEl.style.width=pct+'%';
+    var now=new Date();
+    now.setSeconds(now.getSeconds()+etaSeconds);
+    var hh=now.getHours(); var mm=now.getMinutes();
+    if(horaEl) horaEl.textContent=(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;
+    if(etaSeconds>0){ etaSeconds--; } else { clearInterval(window._trazTimer); if(minEl) minEl.textContent='Llegando'; }
+  }
+  updateETA();
+  window._trazTimer=setInterval(updateETA,1000);
+}
+function renderChecklist(){
+  var c=document.getElementById('checklist-content');
+  var html='<div class="card">';
+  for(var i=0;i<CHECKLIST_ITEMS.length;i++){
+    var it=CHECKLIST_ITEMS[i];
+    var dc=it.done?' done':'';
+    var tc=it.done?' done-t':'';
+    var ck=it.done?'&#10003;':'';
+    html+='<div class="cl-item" onclick="toggleCheck('+i+')">';
+    html+='<div class="cl-check'+dc+'" id="clk'+i+'">'+ck+'</div>';
+    html+='<div class="cl-text'+tc+'" id="clt'+i+'">'+it.text+'</div>';
+    html+='</div>';
+  }
+  html+='</div>';
+  var done=0;
+  for(var j=0;j<CHECKLIST_ITEMS.length;j++) if(CHECKLIST_ITEMS[j].done) done++;
+  var pct=Math.round(done/CHECKLIST_ITEMS.length*100);
+  html+='<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding:0 2px">';
+  html+='<span style="font-size:11px;color:var(--muted)">Completados: <strong id="cl-count">'+done+'</strong>/'+CHECKLIST_ITEMS.length+'</span>';
+  html+='<div class="ptrack" style="width:120px"><div class="pbar teal" id="cl-bar" style="width:'+pct+'%"></div></div></div>';
+  c.innerHTML=html;
+}
+function toggleCheck(i){
+  CHECKLIST_ITEMS[i].done=!CHECKLIST_ITEMS[i].done;
+  var chk=document.getElementById('clk'+i);
+  var txt=document.getElementById('clt'+i);
+  chk.className='cl-check'+(CHECKLIST_ITEMS[i].done?' done':'');
+  chk.innerHTML=CHECKLIST_ITEMS[i].done?'&#10003;':'';
+  txt.className='cl-text'+(CHECKLIST_ITEMS[i].done?' done-t':'');
+  var done=0;
+  for(var j=0;j<CHECKLIST_ITEMS.length;j++) if(CHECKLIST_ITEMS[j].done) done++;
+  document.getElementById('cl-count').textContent=done;
+  document.getElementById('cl-bar').style.width=Math.round(done/CHECKLIST_ITEMS.length*100)+'%';
+}
+function renderInsumos(){
+  var c=document.getElementById('insumos-inv');
+  var sk={ok:'b-green',low:'b-amber',out:'b-red'};
+  var sl={ok:'En stock',low:'Bajo',out:'Agotado'};
+  var html='<div class="card">';
+  for(var i=0;i<INSUMOS_INV.length;i++){
+    var it=INSUMOS_INV[i];
+    html+='<div class="ins-row"><div class="ins-ico" style="background:'+it.bg+'">'+it.ico+'</div>';
+    html+='<div style="flex:1"><div class="ins-name">'+it.name+'</div><div class="ins-qty">'+it.detail+' &middot; '+it.qty+'</div></div>';
+    html+='<span class="badge '+sk[it.stock]+'">'+sl[it.stock]+'</span></div>';
+  }
+  c.innerHTML=html+'</div>';
+}
+function renderTiempos(){
+  var c=document.getElementById('tiempos-list');
+  var bc={good:'b-green',warn:'b-amber',crit:'b-red','':'b-gray'};
+  var html='';
+  for(var i=0;i<TIEMPOS_DATA.length;i++){
+    var t=TIEMPOS_DATA[i];
+    var pct=Math.min(100,Math.round(t.real/t.est*100));
+    var barCls=t.cls==='good'?'green':t.cls==='warn'?'amber':t.cls==='crit'?'red':'teal';
+    html+='<div class="time-card"><div class="time-header">';
+    html+='<div class="av" style="width:36px;height:36px;border-radius:11px;background:'+t.color+';font-size:12px">'+t.init+'</div>';
+    html+='<div style="flex:1"><div style="font-size:13px;font-weight:500;color:var(--dark)">'+t.name+'</div></div>';
+    html+='<span class="badge '+bc[t.cls]+'">'+t.diff+'</span></div>';
+    html+='<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px"><span>Progreso</span><span>'+pct+'%</span></div>';
+    html+='<div class="ptrack"><div class="pbar '+barCls+'" style="width:'+pct+'%"></div></div></div>';
+    html+='<div style="display:flex;justify-content:space-between;font-size:12px;padding-top:6px;border-top:1px solid var(--border)">';
+    html+='<span style="color:var(--muted)">Estimado: <strong style="color:var(--dark)">'+t.est+' min</strong></span>';
+    html+='<span style="color:var(--muted)">Real: <strong style="color:var(--dark)">'+t.real+' min</strong></span></div></div>';
+  }
+  c.innerHTML=html;
+}
+function renderNotifs(){
+  var c=document.getElementById('notif-list');
+  var html='<div class="card">';
+  for(var i=0;i<NOTIFS.length;i++){
+    var n=NOTIFS[i];
+    html+='<div class="notif-item">';
+    html+=(n.unread?'<div class="notif-dot"></div>':'<div style="width:7px;flex-shrink:0"></div>');
+    html+='<div class="notif-ico" style="background:'+n.bg+'">'+n.ico+'</div>';
+    html+='<div style="flex:1"><div class="notif-title">'+n.title+'</div><div class="notif-body">'+n.body+'</div></div>';
+    html+='<div class="notif-time">'+n.time+'</div></div>';
+  }
+  c.innerHTML=html+'</div>';
+}
+function renderMovil(){
+  var c=document.getElementById('movil-content');
+  var btns=[
+    {ico:'📅',lbl:'Ver mi agenda',fn:"goTab('agenda',document.querySelectorAll('.ntab')[1])"},
+    {ico:'📦',lbl:'Pedir insumos',fn:"openSub('insumos')"},
+    {ico:'✅',lbl:'Checklist',fn:"openSub('checklist')"},
+    {ico:'📋',lbl:'Historial cliente',fn:"openSub('trazabilidad')"},
+  ];
+  var rows=[
+    ['Estado actual','Disponible','b-green'],
+    ['Sillon asignado','Sillon 1','b-blue'],
+    ['Citas hoy','6 servicios','b-gray'],
+    ['Comision acumulada','Bs. 645','b-purple'],
+  ];
+  var html='<div class="ms-next">';
+  html+='<div class="ms-next-lbl">&#10022; PROXIMO CLIENTE</div>';
+  html+='<div class="ms-client">Lucia Mendoza</div>';
+  html+='<div class="ms-service">Balayage + Corte &middot; Sillon 1</div>';
+  html+='<div class="ms-meta">';
+  html+='<div class="ms-meta-box"><div class="ms-meta-v">8 min</div><div class="ms-meta-l">Llega en</div></div>';
+  html+='<div class="ms-meta-box"><div class="ms-meta-v">90 min</div><div class="ms-meta-l">Duracion</div></div>';
+  html+='<div class="ms-meta-box"><div class="ms-meta-v">Bs.320</div><div class="ms-meta-l">Ticket</div></div>';
+  html+='</div></div>';
+  html+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">';
+  for(var i=0;i<btns.length;i++){
+    var b=btns[i];
+    html+='<div class="card clickable" style="text-align:center;padding:16px 10px" onclick="'+b.fn+'">';
+    html+='<div style="font-size:24px;margin-bottom:6px">'+b.ico+'</div>';
+    html+='<div style="font-size:12px;font-weight:500;color:var(--dark)">'+b.lbl+'</div></div>';
+  }
+  html+='</div><div class="sec-lbl">Estado rapido</div><div class="card">';
+  for(var j=0;j<rows.length;j++){
+    var r=rows[j];
+    html+='<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)"><span style="font-size:12px;color:var(--muted)">'+r[0]+'</span><span class="badge '+r[2]+'">'+r[1]+'</span></div>';
+  }
+  html+='</div>';
+  c.innerHTML=html;
+}
+function renderIA(){
+  var c=document.getElementById('ia-content');
+  var modules=[
+    {ico:'📅',name:'Agenda',actions:['Ajuste automatico de bloques','Prediccion de cancelaciones','Relleno de espacios vacios','Reagendamiento en retrasos']},
+    {ico:'💺',name:'Sillones',actions:['Asignacion optima en tiempo real','Reasignacion en picos de demanda','Deteccion de sillones subutilizados']},
+    {ico:'📦',name:'Insumos',actions:['Recomendacion de cantidades','Prevencion de desperdicio','Solicitud automatica por stock minimo']},
+    {ico:'⏱',name:'Tiempos',actions:['Ajuste de estimados por historial','Deteccion de ineficiencias','Ranking de productividad']},
+    {ico:'👤',name:'Clientes',actions:['Recomendaciones personalizadas','Prediccion de llegada','Sugerencias de upsell automaticas']},
+  ];
+  var html='<div style="background:linear-gradient(135deg,var(--dark),var(--mid));border-radius:16px;padding:15px;margin-bottom:12px;text-align:center">';
+  html+='<div style="font-size:32px;margin-bottom:6px">&#10022;</div>';
+  html+='<div style="font-family:serif;font-size:20px;color:var(--accent);margin-bottom:4px">Motor de IA Nexus</div>';
+  html+='<div style="font-size:11px;color:rgba(255,255,255,.38)">Activo en todos los modulos &middot; Aprendizaje continuo</div></div>';
+  for(var i=0;i<modules.length;i++){
+    var m=modules[i];
+    html+='<div class="card" style="margin-bottom:8px"><div style="display:flex;align-items:center;gap:9px;margin-bottom:9px">';
+    html+='<div style="width:36px;height:36px;border-radius:11px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:18px">'+m.ico+'</div>';
+    html+='<div style="font-size:14px;font-weight:500;color:var(--dark)">IA en '+m.name+'</div></div>';
+    for(var j=0;j<m.actions.length;j++){
+      html+='<div style="display:flex;align-items:flex-start;gap:7px;padding:5px 0;font-size:11px;color:var(--dark);border-bottom:1px solid var(--border)"><span style="color:var(--teal);flex-shrink:0">&#10022;</span>'+m.actions[j]+'</div>';
+    }
+    html+='</div>';
+  }
+  c.innerHTML=html;
+}
+function renderMasGrid(){
+  var c=document.getElementById('mas-grid');
+  var html='';
+  for(var i=0;i<MAS_MODULES.length;i++){
+    var m=MAS_MODULES[i];
+    html+='<div onclick="openSub(\''+m.id+'\')" style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:13px;margin-bottom:8px;display:flex;align-items:center;gap:11px;cursor:pointer;transition:all .22s" onmouseover="this.style.borderColor=\'var(--gold)\'" onmouseout="this.style.borderColor=\'var(--border)\'">';
+    html+='<div style="width:44px;height:44px;border-radius:13px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">'+m.ico+'</div>';
+    html+='<div style="flex:1"><div style="font-size:13px;font-weight:500;color:var(--dark)">'+m.label+'</div><div style="font-size:10px;color:var(--muted);margin-top:2px">'+m.desc+'</div></div>';
+    html+='<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span class="badge b-teal">'+m.fase+'</span><span style="font-size:16px;color:var(--muted)">&rsaquo;</span></div>';
+    html+='</div>';
+  }
+  c.innerHTML=html;
+}
+// FOTOS MODULE
+var FOTOS_DATA=[
+  {
+    client:'Lucia Mendoza', init:'LM', color:'#7C3AED',
+    date:'18 Abr 2025', area:'Coloracion', service:'Balayage + Corte',
+    stylist:'Ana Lopez', sillon:1,
+    photos:[
+      {label:'Antes', img:'https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=400&q=80', desc:'Cabello natural oscuro, mechas antiguas crecidas 3 meses, longitud media'},
+      {label:'Durante', img:'https://images.unsplash.com/photo-1562322140-8baeececf3df?w=400&q=80', desc:'Aplicacion balayage californiano, papel aluminio, tono caramelo dorado'},
+      {label:'Despues', img:'https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=400&q=80', desc:'Mechas frias degradadas, corte de puntas 3cm, brillo intenso acabado'},
+    ],
+    notes:'Cliente muy satisfecha. Pide mismo tono en proxima visita. Usamos Loreal 9.1 + oxidante 20 vol.',
+    tags:['Balayage','Loreal 9.1','Oxidante 20v','Papel aluminio','Corte puntas'],
+    rating:5
+  },
+  {
+    client:'Roberto Silva', init:'RS', color:'#1D4ED8',
+    date:'18 Abr 2025', area:'Barberia', service:'Corte Hombre + Barba',
+    stylist:'Marco Castillo', sillon:7,
+    photos:[
+      {label:'Antes', img:'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=400&q=80', desc:'Cabello largo desalineado, barba de 4 semanas sin forma definida'},
+      {label:'Durante', img:'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400&q=80', desc:'Maquina Wahl fade en laterales, tijera en copete, perfilado de barba'},
+      {label:'Despues', img:'https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=400&q=80', desc:'Fade bajo definido, copete texturizado con cera, barba perfilada con navaja'},
+    ],
+    notes:'Prefiere fade bajo. Aplicar cera modeladora al finalizar. Proxima cita en 3 semanas.',
+    tags:['Fade bajo','Cera modeladora','Navaja','Wahl Senior'],
+    rating:5
+  },
+  {
+    client:'Valeria Torres', init:'VT', color:'#DB2777',
+    date:'17 Abr 2025', area:'Unas', service:'Manicure Gel + Nail Art',
+    stylist:'Sara Rodriguez', sillon:5,
+    photos:[
+      {label:'Antes', img:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&q=80', desc:'Unas naturales cortas, gel anterior removido, superficie limpia y limada'},
+      {label:'Durante', img:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&q=80', desc:'Aplicacion gel base OPI, color nude rosa, lampara UV 120seg, detalle floral'},
+      {label:'Despues', img:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&q=80', desc:'Gel rosa nude con detalle floral en anular, acabado brillante, duracion 3 semanas'},
+    ],
+    notes:'Le encanto el nail art floral. Solicito mismo diseno para proxima vez. Gel OPI Bubble Bath.',
+    tags:['Gel OPI','Nude rosa','Nail art floral','Lampara UV'],
+    rating:5
+  },
+  {
+    client:'Andrea Castro', init:'AC', color:'#059669',
+    date:'16 Abr 2025', area:'Tratamientos', service:'Alaciado Japones',
+    stylist:'Juan Morales', sillon:4,
+    photos:[
+      {label:'Antes', img:'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&q=80', desc:'Cabello con frizz intenso, ondas irregulares, largo hasta hombros'},
+      {label:'Durante', img:'https://images.unsplash.com/photo-1560066984-138daaa7f9c8?w=400&q=80', desc:'Aplicacion keratina Cadiveu, sellado plancha 230 grados, secciones 2cm'},
+      {label:'Despues', img:'https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=400&q=80', desc:'Cabello completamente lacio, brillo espejo, sin frizz, textura sedosa'},
+    ],
+    notes:'Resultado excelente. Recomendar shampoo sin sulfatos. Evitar agua y humedad 72 horas.',
+    tags:['Alaciado japones','Keratina','Plancha 230C','Sin sulfatos'],
+    rating:4
+  },
+  {
+    client:'Sofia Mora', init:'SM', color:'#D97706',
+    date:'15 Abr 2025', area:'Coloracion', service:'Tinte + Hidratacion',
+    stylist:'Carmen Perez', sillon:3,
+    photos:[
+      {label:'Antes', img:'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=400&q=80', desc:'Raiz oscura visible 5cm, puntas decoloradas y opacas, falta de uniformidad'},
+      {label:'Durante', img:'https://images.unsplash.com/photo-1559599101-f09722fb4948?w=400&q=80', desc:'Aplicacion tinte 7.4 cobrizo, cobertura de raiz, mascarilla hidratante post-color'},
+      {label:'Despues', img:'https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=400&q=80', desc:'Color uniforme cobrizo brillante, hidratacion recuperada, reflejo dorado bajo luz'},
+    ],
+    notes:'Tono cobrizo quedo perfecto. Recomendar shampoo color care. Retoque raiz en 6 semanas.',
+    tags:['Tinte cobrizo','7.4','Mascarilla','Color care'],
+    rating:5
+  },
+  {
+    client:'Carlos Rios', init:'CR', color:'#DC2626',
+    date:'14 Abr 2025', area:'Barberia', service:'Corte Clasico + Diseño',
+    stylist:'Luis Torres', sillon:6,
+    photos:[
+      {label:'Antes', img:'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=400&q=80', desc:'Cabello y barba crecidos, sin estilo definido, 6 semanas sin corte'},
+      {label:'Durante', img:'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=400&q=80', desc:'Corte clasico con tijera, degradado lateral maquina 2, diseno de barba con navaja'},
+      {label:'Despues', img:'https://images.unsplash.com/photo-1567894340315-735d7c361db0?w=400&q=80', desc:'Corte prolijo estilo gentleman, barba con lineas perfectas, acabado con aceite'},
+    ],
+    notes:'Le gusto el estilo gentleman. Agregar aceite de barba al finalizar siempre. Proxima cita 4 semanas.',
+    tags:['Corte clasico','Degradado','Navaja','Aceite barba'],
+    rating:5
+  },
+];
+
+var fotosFilter='todos';
+var selectedClient=null;
+
+function renderFotos(){
+  var c=document.getElementById('fotos-content');
+  var areas=['todos','Coloracion','Barberia','Unas','Tratamientos','SPA','Masajes'];
+  var chips='<div class="chip-row" id="fotos-chips">';
+  for(var i=0;i<areas.length;i++){
+    chips+='<div class="chip'+(areas[i]==='todos'?' on':'')+'" onclick="filterFotos(this,\''+areas[i]+'\')">'+areas[i]+'</div>';
+  }
+  chips+='</div>';
+
+  var html=chips;
+  html+='<div class="ai-box"><div class="ai-ico">&#128247;</div><div class="ai-body"><div class="ai-lbl">IA &middot; ANALISIS VISUAL</div>4 atenciones registradas esta semana. Clientes con fotos antes/despues tienen 68% mas de retencion. IA detecta mejora de resultado en Ana Lopez +12%.</div></div>';
+  html+='<div class="sec-lbl">Subir nueva atencion</div>';
+  html+='<div class="card" style="margin-bottom:10px">';
+  html+='<div style="display:flex;gap:8px;margin-bottom:10px">';
+  html+='<select class="finput" style="margin-bottom:0;flex:1"><option>-- Seleccionar cliente --</option><option>Lucia Mendoza</option><option>Roberto Silva</option><option>Valeria Torres</option><option>Andrea Castro</option><option>Nuevo cliente</option></select>';
+  html+='<select class="finput" style="margin-bottom:0;flex:1"><option>-- Area --</option><option>Coloracion</option><option>Barberia</option><option>Unas</option><option>Tratamientos</option><option>SPA</option><option>Masajes</option></select>';
+  html+='</div>';
+  html+='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px">';
+  var fotTypes=[['Antes','#EDE9FE','&#128100;'],['Durante','#FEF3C7','&#127912;'],['Despues','#D1FAE5','&#10024;']];
+  for(var ft=0;ft<fotTypes.length;ft++){
+    var ft2=fotTypes[ft];
+    html+='<div style="background:'+ft2[1]+';border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;border:1.5px dashed rgba(0,0,0,.1)" onclick="triggerUpload(\''+ft2[0]+'\')" id="upload-'+ft2[0]+'">';
+    html+='<div style="font-size:20px;margin-bottom:4px">'+ft2[2]+'</div>';
+    html+='<div style="font-size:10px;font-weight:500;color:var(--dark)">'+ft2[0]+'</div>';
+    html+='<div style="font-size:9px;color:var(--muted);margin-top:2px">Toca para subir</div></div>';
+  }
+  html+='</div>';
+  html+='<input type="file" id="foto-input" accept="image/*" style="display:none" onchange="handleFotoUpload(event)">';
+  html+='<textarea class="finput" placeholder="Notas del servicio: productos usados, observaciones, recomendaciones..." style="margin-bottom:8px"></textarea>';
+  html+='<button class="btn btn-dark" onclick="alert(\'Registro guardado con fotos en el historial del cliente\')">&#128247; Guardar registro con fotos</button>';
+  html+='</div>';
+
+  html+='<div class="sec-lbl">Historial fotografico</div>';
+  html+='<div id="fotos-list">';
+  html+=buildFotosList('todos');
+  html+='</div>';
+  c.innerHTML=html;
+}
+
+function buildFotosList(filter){
+  var html='';
+  for(var i=0;i<FOTOS_DATA.length;i++){
+    var d=FOTOS_DATA[i];
+    if(filter!=='todos' && d.area!==filter) continue;
+    var stars='';
+    for(var s=0;s<5;s++) stars+='<span style="color:'+(s<d.rating?'var(--gold)':'var(--border)')+'">&#9733;</span>';
+    var tags='';
+    for(var t=0;t<d.tags.length;t++) tags+='<span style="font-size:9px;padding:2px 7px;border-radius:20px;background:var(--surface);border:1px solid var(--border);margin-right:3px;margin-bottom:3px;display:inline-block">'+d.tags[t]+'</span>';
+
+    html+='<div class="card" style="margin-bottom:10px;padding:0;overflow:hidden" onclick="openClientFotos('+i+')">';
+    // Header
+    html+='<div style="padding:12px 13px 10px;display:flex;align-items:center;gap:10px">';
+    html+='<div style="width:40px;height:40px;border-radius:12px;background:'+d.color+';display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:white;flex-shrink:0">'+d.init+'</div>';
+    html+='<div style="flex:1"><div style="font-size:13px;font-weight:500;color:var(--dark)">'+d.client+'</div><div style="font-size:10px;color:var(--muted);margin-top:1px">'+d.service+' &middot; '+d.date+'</div></div>';
+    html+='<div style="text-align:right"><div style="font-size:9px;color:var(--muted);margin-bottom:2px">'+d.area+'</div><div>'+stars+'</div></div></div>';
+    // Photo strip
+    html+='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin:0 0 0">';
+    for(var p=0;p<d.photos.length;p++){
+      var ph=d.photos[p];
+      html+='<div style="position:relative;overflow:hidden;height:110px">';
+      html+='<img src="'+ph.img+'" alt="'+ph.label+'" style="width:100%;height:110px;object-fit:cover;display:block" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'flex\'">';
+      html+='<div style="display:none;width:100%;height:110px;background:#f3f4f6;align-items:center;justify-content:center;font-size:28px">📷</div>';
+      html+='<div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.55));padding:4px 5px 5px">';
+      html+='<div style="font-size:9px;font-weight:600;color:white;letter-spacing:.3px">'+ph.label+'</div></div></div>';
+    }
+    html+='</div>';
+    html+='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin:0 0 10px">';
+    for(var p2=0;p2<d.photos.length;p2++){
+      html+='<div style="padding:5px 6px;background:var(--surface)"><div style="font-size:9px;color:var(--muted);line-height:1.3">'+d.photos[p2].desc+'</div></div>';
+    }
+    html+='</div>';
+    // Footer
+    html+='<div style="padding:0 13px 12px">';
+    html+='<div style="font-size:11px;color:var(--dark);line-height:1.5;margin-bottom:7px">'+d.notes+'</div>';
+    html+='<div style="display:flex;flex-wrap:wrap;gap:3px">'+tags+'</div>';
+    html+='<div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">';
+    html+='<span style="font-size:10px;color:var(--muted)">&#9984; '+d.stylist+' &middot; Sillon '+d.sillon+'</span>';
+    html+='<button class="btn btn-sm btn-outline" style="width:auto" onclick="event.stopPropagation();openClientFotos('+i+')">Ver detalle</button>';
+    html+='</div></div></div>';
+  }
+  if(html==='') html='<div style="text-align:center;padding:30px 0;color:var(--muted);font-size:12px">No hay registros para esta area</div>';
+  return html;
+}
+
+function filterFotos(el,area){
+  document.querySelectorAll('#fotos-chips .chip').forEach(function(c){c.classList.remove('on');});
+  el.classList.add('on');
+  document.getElementById('fotos-list').innerHTML=buildFotosList(area);
+}
+
+var currentUploadType='Antes';
+function triggerUpload(type){
+  currentUploadType=type;
+  document.getElementById('foto-input').click();
+}
+function handleFotoUpload(event){
+  var file=event.target.files[0];
+  if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    var box=document.getElementById('upload-'+currentUploadType);
+    if(box){
+      box.innerHTML='<img src="'+e.target.result+'" style="width:100%;height:70px;object-fit:cover;border-radius:8px"><div style="font-size:9px;color:var(--green);margin-top:4px;font-weight:500">&#10003; '+currentUploadType+'</div>';
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+function openFotoUpload(label){ alert('Subir foto: ' + label); }
+function triggerReplacePhoto(photoIdx, clientIdx){
+  currentUploadType='replace';
+  currentPhotoIdx=photoIdx;
+  var inp=document.getElementById('foto-input');
+  if(inp) inp.click();
+}
+var currentPhotoIdx=0;
+function openClientFotos(idx){
+  var d=FOTOS_DATA[idx];
+  var stars='';
+  for(var s=0;s<5;s++) stars+='<span style="font-size:18px;color:'+(s<d.rating?'var(--gold)':'var(--border)')+'">&#9733;</span>';
+  var tags='';
+  for(var t=0;t<d.tags.length;t++) tags+='<span style="font-size:10px;padding:3px 10px;border-radius:20px;background:var(--surface);border:1px solid var(--border);margin-right:4px;margin-bottom:4px;display:inline-block">'+d.tags[t]+'</span>';
+
+  var html='<div style="background:linear-gradient(135deg,var(--dark),var(--mid));border-radius:16px;padding:15px;margin-bottom:12px">';
+  html+='<div style="display:flex;align-items:center;gap:11px;margin-bottom:10px">';
+  html+='<div style="width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:'+d.color+';display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;color:white">'+d.init+'</div>';
+  html+='<div><div style="font-family:serif;font-size:17px;color:var(--accent)">'+d.client+'</div>';
+  html+='<div style="font-size:10px;color:rgba(255,255,255,.4)">'+d.area+' &middot; '+d.date+' &middot; '+d.stylist+'</div></div></div>';
+  html+='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px">';
+  var meta=[['Servicio',d.service],['Sillon',d.sillon],['Calificacion',d.rating+'/5']];
+  for(var m=0;m<meta.length;m++) html+='<div style="background:rgba(255,255,255,.07);border-radius:9px;padding:7px 8px;text-align:center"><div style="font-size:11px;font-weight:500;color:var(--accent)">'+meta[m][1]+'</div><div style="font-size:9px;color:rgba(255,255,255,.35);margin-top:1px">'+meta[m][0]+'</div></div>';
+  html+='</div></div>';
+
+  for(var p=0;p<d.photos.length;p++){
+    var ph=d.photos[p];
+    var bgLabel=ph.label==='Antes'?'#EDE9FE':ph.label==='Durante'?'#FEF3C7':'#D1FAE5';
+    var clLabel=ph.label==='Antes'?'#4C1D95':ph.label==='Durante'?'#92400E':'#065F46';
+    html+='<div class="card" style="margin-bottom:10px;padding:0;overflow:hidden">';
+    html+='<div style="position:relative">';
+    html+='<img src="'+ph.img+'" alt="'+ph.label+'" style="width:100%;height:200px;object-fit:cover;display:block" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'flex\'">';
+    html+='<div style="display:none;width:100%;height:200px;background:#f3f4f6;align-items:center;justify-content:center;font-size:48px">📷</div>';
+    html+='<div style="position:absolute;top:10px;left:10px">';
+    html+='<span style="font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;background:'+bgLabel+';color:'+clLabel+'">'+ph.label+'</span>';
+    html+='</div>';
+    html+='<div style="position:absolute;bottom:10px;right:10px">';
+    html+='<button style="border:none;background:rgba(0,0,0,.45);color:white;font-size:10px;padding:4px 10px;border-radius:20px;cursor:pointer" onclick="triggerReplacePhoto('+p+','+JSON.stringify(0)+')">&#128247; Cambiar</button>';
+    html+='</div></div>';
+    html+='<div style="padding:11px 13px 13px">';
+    html+='<div style="font-size:12px;color:var(--dark);line-height:1.55;margin-bottom:0">'+ph.desc+'</div>';
+    html+='</div></div>';
+  }
+
+  html+='<div class="card" style="margin-bottom:8px">';
+  html+='<div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:7px">Notas del estilista</div>';
+  html+='<div style="font-size:12px;color:var(--dark);line-height:1.6;margin-bottom:10px">'+d.notes+'</div>';
+  html+='<div style="flex-wrap:wrap;display:flex">'+tags+'</div>';
+  html+='<div style="display:flex;gap:5px;margin-top:10px">'+stars+'</div></div>';
+
+  html+='<button class="btn btn-dark" onclick="alert(\'Compartir galeria con cliente via WhatsApp\')">&#128279; Compartir galeria con cliente</button>';
+  html+='<button class="btn btn-outline" onclick="renderFotos();document.getElementById(\'fotos-content\').scrollTop=0">&#8592; Volver al historial</button>';
+
+  document.getElementById('fotos-content').innerHTML=html;
+  document.getElementById('fotos-content').scrollTop=0;
+}
+
+// INIT
+renderTowerGrid();
+renderUpcoming();
+renderArrive();
+renderAgendaTL();
+renderStations();
+renderFlujo();
+renderMasGrid();
+</script>
+</body>
+</html>
